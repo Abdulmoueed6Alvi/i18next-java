@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ["11", "17", "21"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          # The plural rule data was checked against this Node's ICU.
+          node-version: "22.24.0"
+      - name: Install i18next for the compatibility tests
+        working-directory: src/test/js
+        run: npm install --no-audit --no-fund
+      - name: Test
+        env:
+          I18NEXT_REQUIRE_JS: "1"
+          I18NEXT_SEEDS: "1-10"
+        run: mvn -B test
+      - name: Run the example
+        run: java -Dstdout.encoding=UTF-8 -cp target/classes examples/SharedLocales.java
