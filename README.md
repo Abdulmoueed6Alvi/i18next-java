@@ -29,12 +29,12 @@ From [JitPack](https://jitpack.io/#Abdulmoueed6Alvi/i18next-java) (no account ne
 <dependency>
   <groupId>com.github.Abdulmoueed6Alvi</groupId>
   <artifactId>i18next-java</artifactId>
-  <version>v0.1.1</version>
+  <version>v0.1.2</version>
 </dependency>
 ```
 
 Gradle: add `maven { url = uri("https://jitpack.io") }` to `repositories`, then
-`implementation("com.github.Abdulmoueed6Alvi:i18next-java:v0.1.1")`.
+`implementation("com.github.Abdulmoueed6Alvi:i18next-java:v0.1.2")`.
 
 Maven Central (`io.github.abdulmoueed6alvi:i18next`) is planned.
 
